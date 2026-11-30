@@ -83,6 +83,20 @@ The original specification is `C:\Users\akashreddy1\Downloads\job_bot_prompt.md`
 - **The user must restart JobBot after any code change.** The running copy keeps the old code in memory; this caused confusion on 2026-11-30.
 - **The Chrome extension** must be loaded once: `chrome://extensions` → Developer mode → Load unpacked → choose the `extension` folder.
 
+**GitHub (since 2026-11-30)**
+- JobBot is in the **private** repo `github.com/akshayreddy9/jobbot`, branch `main`. Commits use the GitHub noreply address `98685552+akshayreddy9@users.noreply.github.com`.
+- **Deliberately NOT on GitHub** (see `.gitignore`): `config.yaml` (Telegram token, email app password), `profile.yaml` + `.bak`, `data/` (database, saved answers, logs), `output/` (resumes, screenshots), `.venv/`.
+- **On another computer:**
+  1. `git clone https://github.com/akshayreddy9/jobbot.git`
+  2. Run `install_windows.bat` (or `bash install_mac.sh`).
+  3. Copy `profile.yaml` and `config.yaml` over by hand (USB or a private cloud folder, **never** git), or run the setup wizard again.
+  4. Load the `extension` folder in Chrome.
+  5. The job history (`data/jobbot.db`) stays on this laptop unless it is copied over too.
+- **After changes:** `git add -A && git commit -m "..." && git push`. Before pushing, check `git status`: personal files must never show up.
+- The user's other Desktop projects are on GitHub too:
+  - public: admin-hub, craftkiya, gmai, ggpay (Gpay), fieldpulse (MSR), paytwin (paytm), phonepay;
+  - private: airtwin, globalsubscription.
+
 ---
 
 ## 4. How to run

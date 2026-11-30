@@ -1,0 +1,13 @@
+name: sales-business-development
+title: Sales / Business Development
+title_keywords: [sales, business development, bde, bdm, account executive, account manager, inside sales, key account, relationship manager, pre-sales]
+section_order: [summary, skills, experience, education, certifications, projects]
+keyword_bank: [b2b sales, b2c sales, lead generation, cold calling, salesforce, crm, zoho crm, negotiation, account management,
+               business development, inside sales, pipeline management, client relationship management, market research,
+               presentation skills, saas sales, quota, revenue, targets, closing]
+action_verbs: [Closed, Exceeded, Grew, Generated, Won, Built, Negotiated, Expanded, Retained]
+bullet_patterns:
+  - "Action verb + revenue/quota achieved (% of target) + segment or product"
+  - "Action verb + number of accounts/leads/meetings + conversion or retention result"
+summary_formula: "{role} with {years}+ years of experience in {top_skills}. {highlight}"
+one_page_until_years: 8

@@ -1,0 +1,13 @@
+# Role playbook: how to tailor a resume for this kind of job.
+name: devops-cloud
+title: DevOps / Cloud / SRE
+title_keywords: [devops, sre, site reliability, cloud engineer, platform engineer, infrastructure, devsecops, build engineer,
+                 release engineer, kubernetes, aws engineer, azure engineer, cloud architect, systems engineer]
+section_order: [summary, skills, experience, certifications, projects, education]
+keyword_bank: [aws, azure, google cloud, docker, kubernetes, terraform, ansible, helm, jenkins, github actions, gitlab ci, ci/cd,
+               linux, bash, python, prometheus, grafana, datadog, argo cd, cloudformation, observability, sre]
+action_verbs: [Automated, Migrated, Reduced, Built, Scaled, Hardened, Monitored, Provisioned]
+bullet_patterns:
+  - "Action verb + infrastructure or pipeline + uptime, cost or deploy-time result + tool (Terraform, Kubernetes)"
+summary_formula: "{role} with {years}+ years of experience in {top_skills}. {highlight}"
+one_page_until_years: 6

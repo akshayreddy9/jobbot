@@ -1,0 +1,17 @@
+# Role playbook: how to tailor a resume for this kind of job.
+name: software-engineer
+title: Software Engineer (backend / full stack)
+generic: true                 # broad playbook: a more specific one (frontend, mobile, devops...) wins when it matches
+title_keywords: [software engineer, software developer, developer, backend, back-end, back end, full stack, fullstack,
+                 full-stack, sde, programmer, python, java, golang, node, .net, php, ruby, software development,
+                 member of technical staff, mts, application developer, associate engineer, graduate engineer trainee]
+section_order: [summary, skills, experience, projects, education, certifications]
+keyword_bank: [python, java, javascript, typescript, go (golang), c++, react, node.js, django, fastapi, spring boot,
+               rest apis, microservices, aws, azure, google cloud, docker, kubernetes, ci/cd, git, sql, postgresql,
+               mongodb, redis, kafka, system design, unit testing, agile, linux]
+action_verbs: [Built, Designed, Developed, Optimised, Automated, Migrated, Scaled, Reduced, Led, Shipped]
+bullet_patterns:
+  - "Action verb + what you built + measurable result + tool (e.g. Built X that cut latency 40% using Redis)"
+  - "Action verb + problem solved + scale (users/requests/data) + technology"
+summary_formula: "{role} with {years}+ years of experience in {top_skills}. {highlight}"
+one_page_until_years: 6     # 1-page resume below this many years of experience, otherwise up to 2 pages

@@ -1,0 +1,13 @@
+# Role playbook: how to tailor a resume for this kind of job.
+name: support-engineer
+title: Technical Support / Application Support Engineer
+title_keywords: [support engineer, technical support, application support, production support, customer engineer,
+                 implementation engineer, solutions engineer, l2 support, l3 support, it support, helpdesk, service desk]
+section_order: [summary, skills, experience, certifications, education, projects]
+keyword_bank: [sql, linux, troubleshooting, rest apis, python, bash, jira, zendesk, servicenow, itil, monitoring, aws,
+               customer communication, incident management, root cause analysis]
+action_verbs: [Resolved, Reduced, Automated, Supported, Improved, Documented]
+bullet_patterns:
+  - "Action verb + tickets, incidents or customers + resolution time or satisfaction result + tool"
+summary_formula: "{role} with {years}+ years of experience in {top_skills}. {highlight}"
+one_page_until_years: 8

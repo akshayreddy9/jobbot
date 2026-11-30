@@ -1,0 +1,78 @@
+# Sample profile used only in --demo mode. This person is fictional.
+name: Priya Sharma
+email: priya.sharma@example.com
+phone: "+91 98765 43210"
+city: Bengaluru, India
+links:
+  linkedin: https://www.linkedin.com/in/example-priya
+  github: https://github.com/example-priya
+  portfolio: ""
+
+headline: Backend Software Engineer | Python, FastAPI, AWS
+total_experience_years: 4
+notice_period: 30 days
+current_ctc: ""
+expected_ctc: ""
+work_authorization: "Indian citizen; no sponsorship needed for India"
+
+education:
+  - degree: B.E., Information Science
+    institution: Example College of Engineering
+    start: 2016
+    end: 2020
+    grade: "8.4 CGPA"
+
+experience:
+  - company: Northwind Payments
+    title: Software Engineer II
+    location: Bengaluru
+    start: 2022-04
+    end: present
+    bullets:
+      - Designed a FastAPI payments-status service handling 1.5M requests/day at p95 under 90 ms
+      - Reduced failed settlement retries by 40% by adding idempotency keys and a Redis queue
+      - Migrated 12 cron jobs to AWS Lambda, cutting compute cost by 35%
+      - Led code reviews for a team of 5 and introduced pytest coverage gates (from 48% to 81%)
+  - company: Contoso Software Services
+    title: Associate Software Engineer
+    location: Pune
+    start: 2020-08
+    end: 2022-03
+    bullets:
+      - Built Django admin tools used daily by 60 support staff
+      - Wrote PostgreSQL reporting queries that replaced 3 manual Excel reports
+      - Containerised 4 internal services with Docker for consistent local setup
+
+projects:
+  - name: Job Alert Bot
+    link: https://github.com/example-priya/job-alert
+    description: Telegram bot that sends filtered job postings
+    tools: [Python, httpx, SQLite]
+    bullets:
+      - Polls 20 job boards every hour; used by 40 people
+
+skills:
+  languages: [Python, SQL, JavaScript]
+  frameworks: [FastAPI, Django, pytest]
+  cloud_devops: [AWS, AWS Lambda, Docker, GitHub Actions]
+  databases: [PostgreSQL, Redis, SQLite]
+  other: [REST APIs, Microservices, Agile, Code review]
+
+certifications:
+  - name: AWS Certified Developer - Associate
+    year: 2023
+
+languages_spoken: [English, Hindi, Kannada]
+
+preferred_roles: [Software Engineer, Backend Engineer, Python Developer]
+preferred_cities: [Bengaluru, Remote]
+minimum_salary: ""
+deal_breakers: [night shift]
+
+standard_answers:
+  why_looking_for_change: >-
+    I'd like to work on larger distributed systems and take more ownership of service design.
+  strengths: >-
+    Reliable delivery, careful testing, and explaining technical trade-offs clearly.
+  why_this_company: ""
+  willing_to_relocate: "Yes, within India"

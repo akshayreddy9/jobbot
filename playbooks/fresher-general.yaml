@@ -1,0 +1,12 @@
+name: fresher-general
+title: Graduate / Fresher
+generic: true
+title_keywords: [fresher, graduate, trainee, entry level, junior, associate, intern, apprentice, campus]
+section_order: [summary, education, skills, projects, experience, certifications]
+keyword_bank: [communication, teamwork, problem solving, ms office, excel, python, sql, java, html, css, project management, presentation skills]
+action_verbs: [Built, Created, Led, Organised, Completed, Researched, Presented, Volunteered, Won]
+bullet_patterns:
+  - "Action verb + project/coursework + what it does + tool used + result (grade, users, award)"
+  - "Action verb + responsibility in internship/club + measurable outcome"
+summary_formula: "{role} with strong foundations in {top_skills}. {highlight}"
+one_page_until_years: 99

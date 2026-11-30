@@ -1,0 +1,77 @@
+# YOUR MASTER PROFILE
+# This is the single source of truth. JobBot will NEVER add a skill, tool, employer, date,
+# number or project that is not written here. Fill it in once, keep it honest and complete.
+# Lines starting with # are comments. Keep the indentation (2 spaces) exactly as shown.
+
+name: Your Full Name
+email: you@example.com
+phone: "+91 90000 00000"
+city: Bengaluru, India
+links:
+  linkedin: https://www.linkedin.com/in/your-handle
+  github: ""
+  portfolio: ""
+
+headline: Software Engineer | Python, FastAPI, AWS
+total_experience_years: 3
+notice_period: 30 days
+current_ctc: ""            # optional, e.g. "12 LPA"
+expected_ctc: ""           # optional
+work_authorization: "Indian citizen; no sponsorship needed for India"
+
+education:
+  - degree: B.Tech, Computer Science
+    institution: Example Institute of Technology
+    start: 2017
+    end: 2021
+    grade: "8.1 CGPA"
+
+experience:
+  - company: Example Tech Pvt Ltd
+    title: Software Engineer
+    location: Bengaluru
+    start: 2021-07          # YYYY-MM
+    end: present            # YYYY-MM or "present"
+    bullets:
+      # Use real numbers. Pattern: action verb + what + measurable result + tool
+      - Built a REST API in FastAPI serving 2M requests/day with p95 latency under 120 ms
+      - Cut monthly AWS cost by 30% by moving batch jobs from EC2 to Lambda
+      - Mentored 3 junior engineers through code reviews and pairing
+
+projects:
+  - name: Expense Tracker
+    link: ""
+    description: Personal finance app with monthly reports
+    tools: [Python, Django, PostgreSQL]
+    bullets:
+      - Used by 150 friends and classmates; 4.6/5 average feedback
+
+skills:
+  # Group however you like. Only list skills you can talk about in an interview.
+  languages: [Python, SQL, JavaScript]
+  frameworks: [FastAPI, Django, React]
+  cloud_devops: [AWS, Docker, GitHub Actions]
+  databases: [PostgreSQL, Redis]
+  other: [REST APIs, Unit testing, Agile]
+
+certifications:
+  - name: AWS Certified Cloud Practitioner
+    year: 2023
+
+languages_spoken: [English, Hindi]
+
+# ---- What you are looking for ----
+preferred_roles: [Software Engineer, Backend Developer, Python Developer]
+preferred_cities: [Bengaluru, Hyderabad, Remote]
+minimum_salary: ""         # e.g. "15 LPA"; jobs clearly below this are skipped
+deal_breakers: []          # e.g. ["night shift", "bond", "relocation outside India"]
+
+# ---- Reusable answers for application forms ----
+# The bot copies/adapts these. Add more over time (the dashboard can save new ones for you).
+standard_answers:
+  why_looking_for_change: >-
+    I want to work on larger-scale backend systems and grow into a senior role.
+  strengths: >-
+    Ownership, clear communication, and writing well-tested code.
+  why_this_company: ""
+  willing_to_relocate: "Yes, within India"

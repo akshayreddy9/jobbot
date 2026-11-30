@@ -1,0 +1,13 @@
+name: sap-consultant
+title: SAP Consultant
+title_keywords: [sap, fico, abap, s/4hana, s4hana, mm consultant, sd consultant, basis, successfactors, ariba, functional consultant]
+section_order: [summary, skills, experience, certifications, projects, education]
+keyword_bank: [sap, sap s/4hana, sap ecc, sap fico, sap mm, sap sd, sap pp, sap abap, sap basis, sap hana, sap fiori,
+               sap bw, sap successfactors, sap ariba, idoc, bapi, lsmw, sap activate, asap methodology,
+               end-to-end implementation, support project, blueprint, configuration, integration, uat, cutover]
+action_verbs: [Configured, Implemented, Led, Delivered, Migrated, Resolved, Designed, Integrated, Trained]
+bullet_patterns:
+  - "Action verb + SAP module/process + project scope (implementation/rollout/support) + result"
+  - "Action verb + number of tickets/users/company codes + SLA or business outcome"
+summary_formula: "{role} with {years}+ years of experience in {top_skills}. {highlight}"
+one_page_until_years: 5

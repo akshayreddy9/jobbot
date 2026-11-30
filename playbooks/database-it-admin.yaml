@@ -1,0 +1,13 @@
+# Role playbook: how to tailor a resume for this kind of job.
+name: database-it-admin
+title: Database / Systems / Network Administrator
+title_keywords: [dba, database administrator, database engineer, system administrator, sysadmin, network engineer,
+                 network administrator, it administrator, windows administrator, linux administrator]
+section_order: [summary, skills, certifications, experience, education, projects]
+keyword_bank: [sql, postgresql, mysql, oracle, sql server, pl/sql, mongodb, backup and recovery, performance tuning, linux,
+               windows server, active directory, vmware, tcp/ip, ccna, firewalls, bash, powershell]
+action_verbs: [Administered, Reduced, Automated, Migrated, Secured, Maintained]
+bullet_patterns:
+  - "Action verb + system or database + uptime, performance or recovery-time result + tool"
+summary_formula: "{role} with {years}+ years of experience in {top_skills}. {highlight}"
+one_page_until_years: 8

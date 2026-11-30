@@ -1,0 +1,13 @@
+# Role playbook: how to tailor a resume for this kind of job.
+name: frontend-developer
+title: Frontend / Web Developer
+title_keywords: [frontend, front-end, front end, ui engineer, ui developer, web developer, react developer, angular developer,
+                 vue developer, javascript developer, react engineer, web engineer]
+section_order: [summary, skills, experience, projects, education, certifications]
+keyword_bank: [javascript, typescript, react, next.js, angular, vue, html, css, tailwind, redux, webpack, vite, jest, cypress,
+               playwright, rest apis, graphql, accessibility, responsive design, performance optimization, figma, git, node.js]
+action_verbs: [Built, Shipped, Designed, Improved, Optimised, Migrated, Implemented, Refactored]
+bullet_patterns:
+  - "Action verb + UI feature/page + user or performance impact (load time, Lighthouse score, conversion) + framework"
+summary_formula: "{role} with {years}+ years of experience building web interfaces with {top_skills}. {highlight}"
+one_page_until_years: 6

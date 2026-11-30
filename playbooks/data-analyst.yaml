@@ -1,0 +1,12 @@
+name: data-analyst
+title: Data Analyst
+title_keywords: [data analyst, business analyst, analytics, bi developer, bi analyst, reporting analyst, mis]
+section_order: [summary, skills, experience, projects, education, certifications]
+keyword_bank: [sql, excel, power bi, tableau, looker, python, pandas, numpy, statistics, a/b testing, data visualization,
+               data modeling, etl, dashboards, kpi, google analytics, bigquery, snowflake, machine learning, r programming]
+action_verbs: [Analysed, Built, Automated, Forecast, Identified, Reduced, Increased, Visualised, Modelled]
+bullet_patterns:
+  - "Action verb + analysis/dashboard + business decision or impact + tool (SQL, Power BI)"
+  - "Action verb + data volume/sources + time saved or accuracy improved"
+summary_formula: "{role} with {years}+ years of experience turning data into decisions using {top_skills}. {highlight}"
+one_page_until_years: 6

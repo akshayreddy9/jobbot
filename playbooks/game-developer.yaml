@@ -1,0 +1,12 @@
+# Role playbook: how to tailor a resume for this kind of job.
+name: game-developer
+title: Game Developer
+title_keywords: [game developer, game programmer, gameplay, unity developer, unreal, game engineer, graphics engineer]
+section_order: [summary, skills, projects, experience, education, certifications]
+keyword_bank: [unity, unreal engine, c#, c++, godot, opengl, directx, vulkan, shaders, multiplayer, blender,
+               performance optimization, git]
+action_verbs: [Built, Shipped, Designed, Optimised, Implemented, Launched]
+bullet_patterns:
+  - "Action verb + game feature or system + players or FPS result + engine"
+summary_formula: "{role} with {years}+ years of experience building games with {top_skills}. {highlight}"
+one_page_until_years: 6

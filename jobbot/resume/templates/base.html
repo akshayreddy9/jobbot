@@ -1,0 +1,79 @@
+<!doctype html>
+{# ATS-safe resume: one column, no tables, no images, standard headings, real (selectable) text. #}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ c.header.name }} - Resume</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #111; font-size: {{ font_size }}pt; line-height: 1.33; font-family: {% block body_font %}Arial, Helvetica, sans-serif{% endblock %}; }
+  h1 { margin: 0; font-size: 20pt; letter-spacing: .2px; }
+  .headline { margin: 2px 0 0; font-size: 11pt; }
+  .contact { margin: 3px 0 0; font-size: 9.5pt; }
+  h2 { margin: 11px 0 4px; padding-bottom: 2px; font-size: 11pt; text-transform: uppercase; letter-spacing: .6px; }
+  p { margin: 0 0 3px; }
+  ul { margin: 2px 0 6px; padding-left: 15px; }
+  li { margin: 0 0 2px; }
+  .entry { margin-bottom: 5px; break-inside: avoid; }
+  .entry-head { display: flex; justify-content: space-between; gap: 10px; }
+  .entry-head .when { white-space: nowrap; }
+  .sub { font-style: italic; }
+  {% block style %}{% endblock %}
+</style>
+</head>
+<body>
+<header>
+  <h1>{{ c.header.name }}</h1>
+  {% if c.header.headline %}<p class="headline">{{ c.header.headline }}</p>{% endif %}
+  <p class="contact">{{ [c.header.city, c.header.phone, c.header.email] | select | join(" | ") }}{% if c.header.links %} | {{ c.header.links | join(" | ") }}{% endif %}</p>
+</header>
+
+{% for section in c.section_order %}
+  {% if section == "summary" and c.summary %}
+  <h2>{% block summary_title %}Summary{% endblock %}</h2>
+  <p>{{ c.summary }}</p>
+
+  {% elif section == "skills" and c.skills %}
+  <h2>Skills</h2>
+  <p>{{ c.skills | join(", ") }}</p>
+
+  {% elif section == "experience" and c.experience %}
+  <h2>Experience</h2>
+  {% for e in c.experience %}
+  <div class="entry">
+    <div class="entry-head"><span><b>{{ e.title }}</b>, {{ e.company }}{% if e.location %}, {{ e.location }}{% endif %}</span><span class="when">{{ e.dates }}</span></div>
+    {% if e.bullets %}<ul>{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+  {% endfor %}
+
+  {% elif section == "projects" and c.projects %}
+  <h2>Projects</h2>
+  {% for p in c.projects %}
+  <div class="entry">
+    <div class="entry-head"><span><b>{{ p.name }}</b>{% if p.tools %} | {{ p.tools | join(", ") }}{% endif %}</span>{% if p.link %}<span class="when">{{ p.link }}</span>{% endif %}</div>
+    {% if p.description %}<p class="sub">{{ p.description }}</p>{% endif %}
+    {% if p.bullets %}<ul>{% for b in p.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+  {% endfor %}
+
+  {% elif section == "education" and c.education %}
+  <h2>Education</h2>
+  {% for ed in c.education %}
+  <div class="entry">
+    <div class="entry-head"><span><b>{{ ed.degree }}</b>, {{ ed.institution }}{% if ed.grade %} | {{ ed.grade }}{% endif %}</span><span class="when">{{ ed.years }}</span></div>
+  </div>
+  {% endfor %}
+
+  {% elif section == "certifications" and c.certifications %}
+  <h2>Certifications</h2>
+  <ul>{% for cert in c.certifications %}<li>{{ cert }}</li>{% endfor %}</ul>
+  {% endif %}
+{% endfor %}
+
+{% if c.languages %}
+<h2>Languages</h2>
+<p>{{ c.languages | join(", ") }}</p>
+{% endif %}
+</body>
+</html>

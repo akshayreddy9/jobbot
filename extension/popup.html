@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JobBot Helper</title>
+<style>
+  body { font: 14px/1.45 system-ui, sans-serif; width: 300px; margin: 12px; color: #1d2330; }
+  h1 { font-size: 16px; margin: 0 0 8px; }
+  button { width: 100%; margin: 6px 0; padding: 8px; border-radius: 6px; border: 1px solid #2f6fed; background: #fff;
+           color: #2f6fed; cursor: pointer; font: inherit; }
+  button.primary { background: #2f6fed; color: #fff; }
+  .muted { color: #6b7280; font-size: 12px; }
+  .ok { color: #157f3b; } .bad { color: #b42318; }
+  input { width: 70px; }
+</style>
+</head>
+<body>
+  <h1>🤖 JobBot Helper</h1>
+  <p id="state" class="muted">Checking JobBot…</p>
+  <button class="primary" id="fill">Fill this application</button>
+  <button id="applied">I submitted it: mark as applied</button>
+  <p class="muted">JobBot fills the form in <b>your own browser</b>. You check it, solve any captcha, and click the
+    site's Submit button yourself.</p>
+  <p class="muted">JobBot port <input id="port" type="number" min="1" max="65535"> <a href="#" id="save-port">save</a></p>
+  <script src="popup.js"></script>
+</body>
+</html>

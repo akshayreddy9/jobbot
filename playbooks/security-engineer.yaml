@@ -1,0 +1,13 @@
+# Role playbook: how to tailor a resume for this kind of job.
+name: security-engineer
+title: Security / Cybersecurity Engineer
+title_keywords: [security engineer, cybersecurity, cyber security, application security, appsec, penetration tester,
+                 pentester, security analyst, soc analyst, infosec, cloud security, product security, devsecops]
+section_order: [summary, skills, certifications, experience, projects, education]
+keyword_bank: [penetration testing, owasp, burp suite, vulnerability assessment, siem, iam, network security, cloud security,
+               python, linux, aws, threat modeling, incident response, nmap, wireshark, iso 27001, devsecops, cryptography]
+action_verbs: [Identified, Secured, Reduced, Detected, Hardened, Automated, Led]
+bullet_patterns:
+  - "Action verb + security control or assessment + vulnerabilities or risk reduced + tool or framework"
+summary_formula: "{role} with {years}+ years of experience in {top_skills}. {highlight}"
+one_page_until_years: 6

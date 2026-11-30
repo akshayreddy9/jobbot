@@ -1,0 +1,12 @@
+# Role playbook: how to tailor a resume for this kind of job.
+name: mobile-developer
+title: Mobile Developer (Android / iOS / Flutter)
+title_keywords: [android, ios, mobile, flutter, react native, swift developer, kotlin developer, app developer, mobile engineer]
+section_order: [summary, skills, experience, projects, education, certifications]
+keyword_bank: [kotlin, java, swift, swiftui, objective-c, jetpack compose, android sdk, xcode, flutter, dart, react native,
+               firebase, rest apis, graphql, mvvm, coroutines, play store, app store, push notifications, git, ci/cd]
+action_verbs: [Built, Shipped, Launched, Improved, Reduced, Optimised, Integrated]
+bullet_patterns:
+  - "Action verb + app feature + users, downloads, rating or crash-rate impact + platform tools"
+summary_formula: "{role} with {years}+ years of experience shipping mobile apps with {top_skills}. {highlight}"
+one_page_until_years: 6

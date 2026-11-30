@@ -1,0 +1,12 @@
+# Role playbook: how to tailor a resume for this kind of job.
+name: solutions-architect
+title: Solutions / Software Architect
+title_keywords: [architect, solutions architect, solution architect, software architect, technical architect, enterprise architect]
+section_order: [summary, skills, experience, certifications, projects, education]
+keyword_bank: [system design, microservices, aws, azure, google cloud, kubernetes, distributed systems, api design,
+               event-driven architecture, security, cost optimization, java, python, terraform, stakeholder management]
+action_verbs: [Designed, Led, Migrated, Reduced, Defined, Scaled]
+bullet_patterns:
+  - "Action verb + architecture or migration + scale, cost or reliability result + platform"
+summary_formula: "{role} with {years}+ years of experience in {top_skills}. {highlight}"
+one_page_until_years: 5

@@ -1,0 +1,52 @@
+[
+  {
+    "source_job_id": "demo-1",
+    "company": "Acme Fintech",
+    "title": "Backend Engineer (Python)",
+    "location": "Bengaluru, India",
+    "url": "/demo-form/1",
+    "apply_url": "/demo-form/1",
+    "days_ago": 1,
+    "description": "About the role\nAcme Fintech is building the payments infrastructure for small businesses in India. You will design and run the APIs that move money for 40,000 merchants.\n\nWhat you'll do\n• Design and build REST APIs in Python using FastAPI\n• Own services end to end on AWS (Lambda, RDS, SQS)\n• Improve reliability: idempotency, retries, observability\n• Review code and mentor junior engineers\n\nRequirements:\n• 3+ years of backend development experience with Python\n• Strong SQL and PostgreSQL skills\n• Experience with AWS and Docker\n• Experience with Redis or another caching layer\n• Good understanding of microservices and unit testing with pytest\n\nNice to have:\n• Kubernetes\n• Kafka\n• Experience in payments or fintech"
+  },
+  {
+    "source_job_id": "demo-2",
+    "company": "Globex Cloud",
+    "title": "Senior Python Developer",
+    "location": "Remote (India)",
+    "url": "/demo-form/2",
+    "apply_url": "/demo-form/2",
+    "days_ago": 3,
+    "description": "Globex Cloud makes infrastructure tooling used by 2,000 engineering teams.\n\nResponsibilities\n• Build features in our Django application and public REST APIs\n• Write background jobs with Celery and Redis\n• Deploy with Docker and GitHub Actions to AWS\n\nQualifications:\n• 5+ years of professional Python experience\n• Django and PostgreSQL in production\n• CI/CD pipelines and Git\n• Terraform for infrastructure as code\n\nBonus:\n• Go (Golang)\n• Open-source contributions"
+  },
+  {
+    "source_job_id": "demo-3",
+    "company": "Initech Analytics",
+    "title": "Data Analyst",
+    "location": "Bengaluru, India",
+    "url": "/demo-form/3",
+    "apply_url": "/demo-form/3",
+    "days_ago": 2,
+    "description": "Initech Analytics helps retailers understand their customers.\n\nWhat you will do\n• Build dashboards in Power BI and Tableau for business teams\n• Write SQL to answer questions from sales and marketing\n• Run A/B testing analysis and present findings\n\nRequirements:\n• 2+ years in a data analyst role\n• Excellent SQL and Excel\n• Power BI or Tableau\n• Statistics fundamentals\n• Python with pandas is a plus\n\nNice to have:\n• Google Analytics\n• Snowflake"
+  },
+  {
+    "source_job_id": "demo-4",
+    "company": "Umbrella Retail",
+    "title": "SAP FICO Consultant",
+    "location": "Hyderabad, India",
+    "url": "/demo-form/4",
+    "apply_url": "/demo-form/4",
+    "days_ago": 6,
+    "description": "Umbrella Retail is moving to SAP S/4HANA.\n\nRequirements:\n• 4+ years as SAP FICO consultant\n• At least one end-to-end implementation on SAP S/4HANA\n• Configuration of GL, AP, AR, asset accounting\n• Integration with SAP MM and SAP SD\n• Knowledge of IDOC and BAPI\n\nNice to have:\n• SAP Activate methodology\n• SAP Fiori"
+  },
+  {
+    "source_job_id": "demo-5",
+    "company": "Hooli Labs",
+    "title": "Full Stack Engineer",
+    "location": "Bengaluru, India",
+    "url": "/demo-form/5",
+    "apply_url": "/demo-form/5",
+    "days_ago": 0,
+    "description": "Hooli Labs builds collaboration tools for hospitals.\n\nWhat you'll do\n• Ship features across our React + TypeScript frontend and Node.js / Python backend\n• Design PostgreSQL schemas and REST APIs\n• Write tests and keep our CI/CD green\n\nRequirements:\n• 3+ years building web applications\n• React and TypeScript\n• Node.js or Python\n• PostgreSQL\n• Docker\n\nNice to have:\n• GraphQL\n• AWS"
+  }
+]

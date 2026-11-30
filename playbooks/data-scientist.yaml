@@ -1,0 +1,12 @@
+# Role playbook: how to tailor a resume for this kind of job.
+name: data-scientist
+title: Data Scientist
+title_keywords: [data scientist, data science, quantitative analyst, decision scientist, statistician]
+section_order: [summary, skills, experience, projects, education, certifications]
+keyword_bank: [python, r programming, sql, statistics, machine learning, a/b testing, pandas, numpy, scikit-learn, xgboost,
+               tableau, power bi, experimentation, forecasting, deep learning, spark, data visualization]
+action_verbs: [Analysed, Modelled, Forecast, Built, Identified, Increased, Reduced]
+bullet_patterns:
+  - "Action verb + analysis or model + business decision or metric moved + method or tool"
+summary_formula: "{role} with {years}+ years of experience turning data into decisions using {top_skills}. {highlight}"
+one_page_until_years: 6

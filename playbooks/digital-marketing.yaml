@@ -1,0 +1,13 @@
+name: digital-marketing
+title: Digital Marketing Specialist
+title_keywords: [digital marketing, marketing executive, seo, sem, ppc, performance marketing, social media, content marketing, growth marketing, marketing manager]
+section_order: [summary, skills, experience, projects, certifications, education]
+keyword_bank: [seo, sem, ppc, google ads, meta ads, facebook ads, google analytics, social media marketing, content marketing,
+               email marketing, hubspot, mailchimp, wordpress, canva, copywriting, marketing automation, semrush,
+               google tag manager, conversion rate optimization, performance marketing, roi, ctr, cpc, lead generation]
+action_verbs: [Grew, Launched, Increased, Managed, Optimised, Created, Generated, Ran, Reduced]
+bullet_patterns:
+  - "Action verb + campaign/channel + metric moved (traffic, leads, CTR, ROAS) + budget or tool"
+  - "Action verb + content produced + audience growth/engagement numbers"
+summary_formula: "{role} with {years}+ years of experience in {top_skills}. {highlight}"
+one_page_until_years: 8

@@ -1,0 +1,13 @@
+# Role playbook: how to tailor a resume for this kind of job.
+name: qa-test-engineer
+title: QA / Test Automation Engineer
+title_keywords: [qa, quality assurance, test engineer, sdet, test automation, automation tester, software tester, tester,
+                 quality engineer, manual testing, performance tester]
+section_order: [summary, skills, experience, projects, certifications, education]
+keyword_bank: [selenium, cypress, playwright, appium, java, python, javascript, testng, junit, pytest, rest assured, postman,
+               jmeter, api testing, test automation, manual testing, regression testing, ci/cd, jira, sql, agile, cucumber]
+action_verbs: [Automated, Designed, Reduced, Found, Built, Improved, Increased]
+bullet_patterns:
+  - "Action verb + test suite or framework + coverage, defects found or time saved + tool"
+summary_formula: "{role} with {years}+ years of experience in {top_skills}. {highlight}"
+one_page_until_years: 6

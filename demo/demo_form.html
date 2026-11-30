@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- A fake application form (demo mode only) shaped like a Greenhouse form, for testing Apply offline. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demo application form</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 640px; margin: 30px auto; padding: 0 16px; }
+  .field { margin: 14px 0; }
+  label { display: block; font-weight: bold; margin-bottom: 4px; }
+  input[type=text], input[type=email], input[type=tel], textarea, select { width: 100%; padding: 7px; box-sizing: border-box; }
+  fieldset { border: 1px solid #ccc; margin: 14px 0; }
+  button { padding: 10px 20px; font-size: 16px; }
+  .note { background: #fff6e0; padding: 10px; }
+</style>
+</head>
+<body>
+<p class="note">DEMO FORM for job {{N}} - nothing is sent anywhere.</p>
+<h1>Apply for this job</h1>
+<form method="post" action="/demo-form/{{N}}/submit" enctype="multipart/form-data">
+  <div class="field"><label for="first_name">First Name *</label><input id="first_name" name="first_name" type="text" required></div>
+  <div class="field"><label for="last_name">Last Name *</label><input id="last_name" name="last_name" type="text" required></div>
+  <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" required></div>
+  <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel"></div>
+  <div class="field"><label for="resume">Resume/CV *</label><input id="resume" name="resume" type="file" required></div>
+  <div class="field"><label for="linkedin">LinkedIn Profile</label><input id="linkedin" name="linkedin" type="text"></div>
+  <div class="field"><label for="notice">What is your notice period? *</label><input id="notice" name="notice" type="text" required></div>
+  <div class="field"><label for="cover">Cover Letter</label><textarea id="cover" name="cover" rows="6"></textarea></div>
+  <div class="field">
+    <label for="auth">Are you legally authorized to work in India? *</label>
+    <select id="auth" name="auth" required>
+      <option value="">Select...</option><option>Yes</option><option>No</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="heard">How did you hear about this job?</label>
+    <select id="heard" name="heard"><option value="">Select...</option><option>Company website</option><option>Friend / referral</option><option>Job board</option></select>
+  </div>
+  <fieldset>
+    <legend>Gender (voluntary)</legend>
+    <label><input type="radio" name="gender" value="f"> Female</label>
+    <label><input type="radio" name="gender" value="m"> Male</label>
+    <label><input type="radio" name="gender" value="x"> I prefer not to say</label>
+  </fieldset>
+  <button type="submit">Submit Application</button>
+</form>
+</body>
+</html>

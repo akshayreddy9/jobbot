@@ -1,0 +1,122 @@
+# JobBot settings.
+# On first start this file is copied to config.yaml - edit config.yaml (or use the Settings tab), not this one.
+
+server:
+  port: 8765
+  open_browser: true          # open the dashboard automatically on start
+
+ai:
+  # Which AI to use: claude_code | ollama | lmstudio | openai_compatible | gemini | groq | demo
+  provider: claude_code
+  timeout_seconds: 180        # give up on one AI request after this many seconds
+
+  claude_code:                # uses your Claude Pro/Max login through the `claude` command. No API key.
+    command: claude
+    model: ""                 # empty = Claude Code's default model
+
+  ollama:                     # free, runs on your own computer: https://ollama.com
+    base_url: http://localhost:11434
+    model: qwen2.5:7b
+
+  lmstudio:                   # free, runs on your own computer: https://lmstudio.ai
+    base_url: http://localhost:1234/v1
+    model: ""                 # empty = whatever model is loaded in LM Studio
+
+  openai_compatible:          # any server with an OpenAI-style /v1/chat/completions endpoint
+    base_url: http://localhost:8000/v1
+    model: ""
+    api_key: ""
+
+  gemini:                     # free key: https://aistudio.google.com/apikey
+    model: gemini-2.5-flash
+    api_key: ""
+
+  groq:                       # free key: https://console.groq.com/keys
+    model: llama-3.3-70b-versatile
+    api_key: ""
+
+# ---- Used from Phase 2 onwards ----
+job_sources:
+  # Company "slugs" from each company's careers link, e.g. boards.greenhouse.io/<slug>, jobs.lever.co/<slug>,
+  # jobs.ashbyhq.com/<slug>, jobs.smartrecruiters.com/<slug>, apply.workable.com/<slug>, <slug>.recruitee.com
+  # Settings -> Job sources -> "Add verified companies" fills these with 120 companies that were checked.
+  greenhouse: []
+  lever: []
+  ashby: []
+  smartrecruiters: []
+  workable: []
+  recruitee: []
+  # Remote job boards with public APIs/feeds. Each is credited ("via ...") and linked back, and fetched
+  # at most every 6 hours, as their terms ask.
+  boards:
+    remotive: false
+    remoteok: false
+    weworkremotely: false
+    jobicy: false
+    himalayas: false
+    arbeitnow: false
+  fetch_on_startup: false
+
+filters:
+  title_keywords: []          # e.g. ["engineer", "developer"]; empty = use your preferred roles (or the categories below)
+  categories: []              # role types to keep, e.g. ["frontend-developer", "devops-cloud"]; empty = use title keywords
+  locations: []               # cities and/or countries, e.g. ["Bangalore", "Hyderabad", "India"]; empty = your preferred cities
+  countries: []               # e.g. ["India", "Germany"]; a remote job counts if it's open to one of them (or worldwide)
+  remote: include             # include = remote jobs are kept even outside your cities | only = remote jobs only | exclude = no remote jobs
+  exclude_words: ["intern", "principal", "director"]
+  posted_within_days: 30
+
+apply:
+  submit_mode: confirm        # confirm = you click "Confirm submit" in the dashboard; direct = bot submits after filling
+
+daily_target: 5               # applications per day goal on the Today tab
+
+# Optional: read the security code some sites (e.g. Greenhouse) email after you click Submit.
+# Uses an APP PASSWORD (Gmail: https://myaccount.google.com/apppasswords), never your normal password.
+# The mailbox is opened read-only. Set this up in Settings -> Email.
+email_code:
+  enabled: false
+  address: ""
+  app_password: ""
+  imap_server: imap.gmail.com
+
+# ---- Phone control: a private Telegram bot (Settings -> Telegram) ----
+# Create a bot with @BotFather in Telegram, paste its token in Settings, then pair your phone with the code shown there.
+telegram:
+  enabled: false
+  bot_token: ""
+  chat_id: ""                 # filled in automatically when you pair your phone
+  digest_time: "08:30"        # daily morning summary (24-hour clock); empty = no digest
+  notify_new_jobs: true       # message you when a fetch finds new Fit jobs
+
+# ---- Apply queue: jobs you approved are applied one at a time (Settings -> Queue & schedule) ----
+queue:
+  paused: false
+  max_per_day: 20             # never more than this many queued applies per day
+  min_gap_minutes: 10         # wait at least this long between two applies (looks human, avoids blocks)
+  start_hour: 9               # only apply between these hours (24-hour clock, your computer's time)
+  end_hour: 21
+  submit_mode: confirm        # confirm = JobBot asks you (dashboard or Telegram) before each submit; direct = submits if nothing is unclear
+
+# ---- Automatic background work while JobBot is running ----
+schedule:
+  fetch_every_hours: 4        # look for new jobs every N hours (0 = only when you click Fetch)
+  auto_prepare_resumes: 3     # build resumes for up to N new Fit jobs per fetch, ready to approve (0 = off)
+
+# ---- Application emails to HR (Outbox). Uses the email + app password from the Email settings. ----
+# JobBot only DRAFTS emails. Nothing is sent until you click Send (dashboard or Telegram).
+outreach:
+  enabled: false
+  smtp_server: smtp.gmail.com
+  max_per_day: 15             # keeps your Gmail account safe from spam flags
+  followup_after_days: 7      # draft a polite follow-up when there's no reply after this many days (0 = never)
+  check_replies: true         # look (read-only) for replies from the people you emailed
+
+# ---- Events: hackathons, walk-ins, meetups ----
+events:
+  feeds: []                   # RSS/Atom feed links you trust, e.g. a hackathon site's feed
+
+# ---- Laptop power ----
+power:
+  keep_awake: true            # stop the laptop sleeping while JobBot is applying from the queue
+  low_battery_percent: 20     # warn you on Telegram when the battery is this low and not charging

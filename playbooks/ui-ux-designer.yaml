@@ -1,0 +1,12 @@
+# Role playbook: how to tailor a resume for this kind of job.
+name: ui-ux-designer
+title: UI / UX / Product Designer
+title_keywords: [ux designer, ui designer, ui/ux, ux/ui, product designer, interaction designer, ux researcher, visual designer]
+section_order: [summary, skills, projects, experience, education, certifications]
+keyword_bank: [figma, adobe xd, user research, wireframing, design systems, usability testing, interaction design, html, css,
+               accessibility, information architecture]
+action_verbs: [Designed, Researched, Redesigned, Increased, Tested, Led]
+bullet_patterns:
+  - "Action verb + product or flow designed + usability or conversion result + method or tool"
+summary_formula: "{role} with {years}+ years of experience in {top_skills}. {highlight}"
+one_page_until_years: 6

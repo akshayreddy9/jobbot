@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{# Senior: serif typography, centred header, more white space. #}
+{% block body_font %}Georgia, "Times New Roman", serif{% endblock %}
+{% block style %}
+  header { text-align: center; }
+  h1 { font-size: 22pt; letter-spacing: 1px; }
+  h2 { border-bottom: 0.8px solid #555; letter-spacing: 1.2px; font-size: 10.5pt; }
+{% endblock %}
+{% block summary_title %}Professional Summary{% endblock %}

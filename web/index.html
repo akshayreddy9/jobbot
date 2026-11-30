@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobBot</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">JobBot <span id="demo-badge" class="badge hidden">DEMO</span></div>
+    <nav id="tabs">
+      <a href="#today" data-tab="today">Today</a>
+      <a href="#jobs" data-tab="jobs">Jobs</a>
+      <a href="#outbox" data-tab="outbox">Outbox</a>
+      <a href="#events" data-tab="events">Events</a>
+      <a href="#tracker" data-tab="tracker">Tracker</a>
+      <a href="#profile" data-tab="profile">Profile</a>
+      <a href="#settings" data-tab="settings">Settings</a>
+    </nav>
+    <div class="ai-pill" id="ai-pill" title="Current AI provider">AI: …</div>
+  </header>
+
+  <div id="toast" class="toast hidden" role="alert"></div>
+
+  <!-- Live apply panel: questions, review & submit, manual apply -->
+  <div id="apply-panel" class="apply-panel hidden"></div>
+
+  <main>
+    <!-- ============ SETUP WIZARD (first run) ============ -->
+    <section id="tab-setup" class="tab hidden">
+      <h1>Welcome to JobBot</h1>
+      <p class="hint">Four quick steps. You can change everything later in Profile and Settings.</p>
+      <ol class="wizard-steps" id="wizard-steps">
+        <li data-step="1">Your resume</li><li data-step="2">Review profile</li><li data-step="3">Choose AI</li><li data-step="4">Companies</li>
+      </ol>
+      <div class="card wizard" data-step="1">
+        <h2>1. Upload your current resume (optional)</h2>
+        <p>JobBot will <b>draft</b> your profile from it. You'll check every line in the next step. Nothing is sent anywhere except to the AI you choose.</p>
+        <p class="hint">The AI is set to <b id="wiz-ai-name">…</b>. If it isn't working yet, do step 3 first, or skip this and fill the profile by hand.</p>
+        <input type="file" id="wiz-file" accept=".pdf,.docx,.txt">
+        <div class="row"><button class="primary" id="wiz-upload">Draft my profile</button><button data-wiz-go="2">Skip, I'll type it</button></div>
+      </div>
+      <div class="card wizard hidden" data-step="2">
+        <h2>2. Review your profile</h2>
+        <p>Fix anything wrong and fill the gaps. <b>Only what's written here will ever appear on your resumes.</b></p>
+        <div id="wiz-profile-problem" class="warn hidden"></div>
+        <textarea id="wiz-profile" class="code" spellcheck="false"></textarea>
+        <div class="row"><button data-wiz-go="1">Back</button><button class="primary" id="wiz-save-profile">Save and continue</button></div>
+      </div>
+      <div class="card wizard hidden" data-step="3">
+        <h2>3. Choose your AI</h2>
+        <div id="wiz-ai"></div>
+        <div class="row"><button data-wiz-go="2">Back</button><button class="primary" data-wiz-go="4">Continue</button></div>
+      </div>
+      <div class="card wizard hidden" data-step="4">
+        <h2>4. Companies to watch</h2>
+        <p>JobBot reads public job boards on <b>Greenhouse</b> and <b>Lever</b>. Paste company links or "slugs", one per line,
+          e.g. <code>boards.greenhouse.io/<b>stripe</b></code> → <code>stripe</code>, <code>jobs.lever.co/<b>razorpay</b></code> → <code>razorpay</code>.</p>
+        <label>Greenhouse companies<textarea id="wiz-gh" rows="4"></textarea></label>
+        <label>Lever companies<textarea id="wiz-lever" rows="4"></textarea></label>
+        <label class="check"><input type="checkbox" id="wiz-directory" checked> Also add 120 verified companies
+          (Stripe, OpenAI, Freshworks, Swiggy, Meesho…) and the free remote job boards</label>
+        <p class="hint">You can add more companies and choose role types, countries and remote jobs later in Settings.</p>
+        <div class="row"><button data-wiz-go="3">Back</button><button class="primary" id="wiz-finish">Finish setup</button></div>
+      </div>
+    </section>
+
+    <!-- ============ TODAY ============ -->
+    <section id="tab-today" class="tab hidden">
+      <h1>Today</h1>
+      <div class="card">
+        <div class="progress-head"><b id="today-progress-text">0 / 5 applied today</b><span class="muted" id="today-last-fetch"></span></div>
+        <div class="progress"><div id="today-progress-bar"></div></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h2>Do next</h2>
+          <div id="today-next" class="list"></div>
+        </div>
+        <div class="card">
+          <h2>Follow-ups</h2>
+          <p class="hint">Applied more than 7 days ago with no news. Consider a polite follow-up, or update the stage.</p>
+          <div id="today-followups" class="list"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row space"><h2>Apply queue</h2><span><button class="small" id="queue-pause">Pause</button></span></div>
+        <p class="hint">Jobs you queued are applied one at a time, spread through the day. JobBot still stops for anything it
+          can't answer, for captchas and emailed codes, and asks before each submit (unless you chose "direct").</p>
+        <p id="queue-status" class="muted"></p>
+        <div id="queue-list" class="list"></div>
+      </div>
+    </section>
+
+    <!-- ============ OUTBOX ============ -->
+    <section id="tab-outbox" class="tab hidden">
+      <h1>Outbox</h1>
+      <p class="hint">Application emails to HR and recruiters, with your tailored resume attached. JobBot only <b>drafts</b> them.
+        Nothing is sent until you click <b>Send</b>. Use <b>✉ Email HR</b> on a job card to make a draft.</p>
+      <div id="outbox-warn" class="warn hidden"></div>
+      <div class="row space"><span id="outbox-summary" class="muted"></span>
+        <button id="outbox-check" class="small">Check replies &amp; follow-ups now</button></div>
+      <div id="outbox-list"></div>
+    </section>
+
+    <!-- ============ EVENTS ============ -->
+    <section id="tab-events" class="tab hidden">
+      <h1>Events</h1>
+      <div class="toolbar">
+        <select id="events-when" aria-label="Which events"><option value="upcoming">Upcoming</option><option value="past">Past</option></select>
+        <button id="events-add-toggle">+ Add event</button>
+        <button id="events-refresh">Refresh feeds</button>
+      </div>
+      <div id="events-add" class="card hidden">
+        <h2>Add a hackathon, walk-in or event</h2>
+        <div class="grid2">
+          <label>Title *<input id="ev-title"></label>
+          <label>Type<select id="ev-kind"><option value="">Guess from the title</option><option value="hackathon">Hackathon</option>
+            <option value="walk-in">Walk-in / hiring drive</option><option value="event">Event / meetup</option></select></label>
+          <label>Date<input id="ev-date" type="date"></label>
+          <label>Organizer<input id="ev-org"></label>
+          <label>Location<input id="ev-location" placeholder="Hyderabad / Online"></label>
+          <label>Link<input id="ev-url" placeholder="https://…"></label>
+        </div>
+        <label>Notes<textarea id="ev-notes" rows="2"></textarea></label>
+        <div class="row"><button class="primary" id="ev-save">Add event</button></div>
+      </div>
+      <div id="events-list" class="list card"></div>
+    </section>
+
+    <!-- ============ JOBS ============ -->
+    <section id="tab-jobs" class="tab hidden">
+      <h1>Jobs</h1>
+      <div class="toolbar">
+        <button class="primary" id="jobs-fetch">Fetch new jobs</button>
+        <button id="jobs-add-toggle">+ Add job manually</button>
+        <select id="jobs-filter" aria-label="Filter jobs">
+          <option value="">All labels</option><option value="fit">Fit only</option><option value="stretch">Stretch only</option><option value="skip">Low match only</option>
+        </select>
+        <select id="jobs-stage" aria-label="Filter stage">
+          <option value="">Hide skipped jobs</option><option value="all">Show skipped jobs too</option>
+        </select>
+      </div>
+      <div class="toolbar">
+        <select id="jobs-remote" aria-label="Remote or on-site">
+          <option value="">Remote + on-site</option><option value="remote">🌍 Remote only</option><option value="onsite">🏢 On-site / hybrid only</option>
+        </select>
+        <select id="jobs-country" aria-label="Country"><option value="">All countries</option></select>
+        <select id="jobs-category" aria-label="Role type"><option value="">All role types</option></select>
+        <input id="jobs-search" type="search" placeholder="Search title or company…" aria-label="Search jobs" style="width:auto;flex:1;min-width:180px;margin:0">
+      </div>
+      <p id="jobs-count" class="muted"></p>
+      <div id="jobs-add" class="card hidden">
+        <h2>Add a job you found yourself</h2>
+        <p class="hint">For LinkedIn, Naukri, Indeed or company sites. JobBot will tailor your resume; <b>you</b> apply on the site (JobBot never automates those sites).</p>
+        <div class="grid2">
+          <label>Job title *<input id="add-title"></label>
+          <label>Company *<input id="add-company"></label>
+          <label>Location<input id="add-location"></label>
+          <label>Link to the posting<input id="add-url" placeholder="https://…"></label>
+        </div>
+        <label>Job description * (paste the whole thing)<textarea id="add-desc" rows="8"></textarea></label>
+        <div class="row"><button class="primary" id="add-save">Add job</button></div>
+      </div>
+      <div id="jobs-list" class="jobs"></div>
+    </section>
+
+    <!-- ============ TRACKER ============ -->
+    <section id="tab-tracker" class="tab hidden">
+      <h1>Tracker</h1>
+      <div class="cards" id="stage-counts"></div>
+      <div class="card">
+        <div class="row space"><h2>Applications</h2><a class="button" href="/api/export.csv">Export CSV</a></div>
+        <div id="tracker-table"></div>
+      </div>
+      <div class="card">
+        <h2>Stats</h2>
+        <div class="cards" id="stats-cards"></div>
+        <h3>Applications per week</h3>
+        <div id="stats-weeks" class="bars"></div>
+        <div class="grid2">
+          <div><h3>Interview rate by playbook</h3><div id="stats-playbook"></div></div>
+          <div><h3>Interview rate by resume template</h3><div id="stats-template"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROFILE ============ -->
+    <section id="tab-profile" class="tab hidden">
+      <h1>Profile</h1>
+      <p class="hint">Your master profile. JobBot only ever uses facts written here. It never invents skills, employers, dates or numbers.
+        Keep the indentation (2 spaces) as in the example.</p>
+      <details class="card">
+        <summary><b>Draft from a resume file</b> (PDF / DOCX)</summary>
+        <p class="hint">The AI drafts a profile from your file and puts it in the editor below. Nothing is saved until you click <b>Save profile</b>.</p>
+        <div class="row"><input type="file" id="profile-file" accept=".pdf,.docx,.txt"><button id="profile-draft">Draft from file</button></div>
+      </details>
+      <div id="profile-problem" class="warn hidden"></div>
+      <textarea id="profile-text" class="code" spellcheck="false"></textarea>
+      <div class="row">
+        <button id="profile-save" class="primary">Save profile</button>
+        <button id="profile-reload">Undo changes</button>
+        <span class="muted" id="profile-version"></span>
+      </div>
+      <div class="card">
+        <h2>Saved form answers</h2>
+        <p class="hint">Answers you gave on application forms and chose to remember. JobBot reuses them on the next form.</p>
+        <div id="saved-answers"></div>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section id="tab-settings" class="tab hidden">
+      <h1>Settings</h1>
+      <div class="card">
+        <h2>AI provider</h2>
+        <div id="settings-ai"></div>
+      </div>
+      <div class="card">
+        <h2>Job sources</h2>
+        <p class="hint">Companies' own job boards: put each company's name from its careers link, one per line (or paste the
+          whole link). Wrong ones are skipped with a warning. JobBot never scrapes LinkedIn, Naukri or Indeed.</p>
+        <div class="row" style="margin-top:0">
+          <button id="set-add-directory">➕ Add 120 verified companies</button>
+          <span class="hint">Stripe, Databricks, OpenAI, Notion, Freshworks, Swiggy, Meesho, Paytm… (checked to have open jobs)</span>
+        </div>
+        <div class="grid2">
+          <label>Greenhouse <span class="muted">(boards.greenhouse.io/<b>name</b>)</span><textarea id="set-gh" rows="4"></textarea></label>
+          <label>Lever <span class="muted">(jobs.lever.co/<b>name</b>)</span><textarea id="set-lever" rows="4"></textarea></label>
+          <label>Ashby <span class="muted">(jobs.ashbyhq.com/<b>name</b>)</span><textarea id="set-ashby" rows="4"></textarea></label>
+          <label>SmartRecruiters <span class="muted">(jobs.smartrecruiters.com/<b>Name</b>)</span><textarea id="set-smartrecruiters" rows="4"></textarea></label>
+          <label>Workable <span class="muted">(apply.workable.com/<b>name</b>)</span><textarea id="set-workable" rows="3"></textarea></label>
+          <label>Recruitee <span class="muted">(<b>name</b>.recruitee.com)</span><textarea id="set-recruitee" rows="3"></textarea></label>
+        </div>
+        <h3>Remote job boards</h3>
+        <p class="hint">Free public feeds of remote jobs (mostly worldwide software roles). Each job shows "via &lt;board&gt;" and links
+          to the board's page, as their terms ask, and each board is checked at most every 6 hours.</p>
+        <div id="set-boards" class="board-grid"></div>
+        <label class="check"><input type="checkbox" id="set-fetch-startup"> Fetch new jobs every time JobBot starts</label>
+        <h2>Filters</h2>
+        <h3>Role types</h3>
+        <p class="hint">Tick the kinds of jobs you want. Nothing ticked = use the title keywords / your preferred roles below.</p>
+        <div class="row" style="margin-top:0">
+          <button class="small" id="cat-all-software">Select all software &amp; IT roles</button>
+          <button class="small" id="cat-clear">Clear</button>
+        </div>
+        <div id="set-categories" class="board-grid"></div>
+        <h3>Where</h3>
+        <label class="check"><input type="radio" name="remote-mode" value="include"> <span><b>Include remote jobs</b> even outside my cities (recommended)</span></label>
+        <label class="check"><input type="radio" name="remote-mode" value="only"> <span><b>Remote jobs only</b></span></label>
+        <label class="check"><input type="radio" name="remote-mode" value="exclude"> <span><b>No remote jobs</b></span></label>
+        <div class="grid2">
+          <label>Countries (one per line; empty = any). Remote jobs count if they're open to one of these, or worldwide.
+            <textarea id="set-countries" rows="3" placeholder="India&#10;Germany"></textarea></label>
+          <label>Cities (empty = your preferred cities)<textarea id="set-locations" rows="3"></textarea></label>
+          <label>Title keywords (empty = your preferred roles)<textarea id="set-titles" rows="3"></textarea></label>
+          <label>Exclude titles containing<textarea id="set-exclude" rows="3"></textarea></label>
+          <div>
+            <label>Only jobs posted in the last N days (0 = any)<input id="set-days" type="number" min="0"></label>
+            <label>Daily application target<input id="set-target" type="number" min="1"></label>
+          </div>
+        </div>
+        <h2>Applying</h2>
+        <label class="check"><input type="radio" name="submit-mode" value="confirm"> <span><b>Confirm</b> (recommended): JobBot fills the form, you check it in the browser and click "Confirm submit".</span></label>
+        <label class="check"><input type="radio" name="submit-mode" value="direct"> <span><b>Direct</b>: JobBot submits right after filling (and after you've answered any questions it had).</span></label>
+        <div class="row"><button class="primary" id="set-save">Save settings</button></div>
+      </div>
+      <div class="card">
+        <h2>Email: read security codes automatically (optional)</h2>
+        <p class="hint">Some sites (e.g. Greenhouse) email you a code after you click Submit. With this on, JobBot reads the code
+          from your email and types it in. It opens your mailbox <b>read-only</b> (nothing is marked as read, moved or deleted),
+          looks only at emails that arrived after you clicked Confirm submit, and never saves email contents.</p>
+        <p class="hint">Use an <b>app password</b>, not your normal password. Gmail: turn on 2-Step Verification, then create one at
+          <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a>.
+          It is stored only in config.yaml on this computer and is never shown here again.</p>
+        <label class="check"><input type="checkbox" id="em-enabled"> Read emailed security codes automatically</label>
+        <div class="grid2">
+          <label>Email address<input id="em-address" type="email" autocomplete="off"></label>
+          <label>App password<input id="em-password" type="password" autocomplete="new-password"></label>
+          <label>Email server (IMAP)<input id="em-server" placeholder="imap.gmail.com"></label>
+        </div>
+        <div class="row">
+          <button class="primary" id="em-save">Save email settings</button>
+          <button id="em-test">Test email connection</button>
+          <button class="danger" id="em-forget">Forget app password</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🧩 Chrome extension: apply in your own browser (recommended)</h2>
+        <p class="hint">Many sites reject applications from a browser window that's controlled by automation, even
+          after you solve the captcha ("an error occurred"). The <b>JobBot Helper</b> extension fills the form inside
+          <b>your normal Chrome or Edge</b> instead. Captchas then work normally, and you click the site's Submit button yourself.</p>
+        <ol class="hint steps">
+          <li>In Chrome open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>) and switch on <b>Developer mode</b> (top right).</li>
+          <li>Click <b>Load unpacked</b> and choose the folder <code id="ext-folder">JobBot\extension</code>.</li>
+          <li>Pin the 🤖 JobBot Helper icon. Keep JobBot running while you apply.</li>
+          <li>On a job card click <b>Apply in my browser</b>. On the form, click <b>Fill with JobBot</b>, check
+            everything, answer the yellow questions, click Submit, then <b>Mark as applied</b>.</li>
+        </ol>
+        <p class="hint">On sites that aren't job boards, click the 🤖 icon and choose <b>Fill this application</b>.
+          The extension only talks to JobBot on this computer.</p>
+      </div>
+
+      <div class="card">
+        <h2>📱 Telegram: control JobBot from your phone</h2>
+        <ol class="hint steps">
+          <li>In Telegram, open <b>@BotFather</b>, send <code>/newbot</code>, pick a name. It gives you a <b>token</b>.</li>
+          <li>Paste the token below, tick <b>Turn on</b>, and click Save.</li>
+          <li>Open your new bot in Telegram and send the pairing message shown below. Only your phone can then control JobBot.</li>
+        </ol>
+        <p class="hint">JobBot checks Telegram from this laptop, so it works only while JobBot is running. The token is stored only in config.yaml.</p>
+        <label class="check"><input type="checkbox" id="tg-enabled"> Turn on the Telegram bot</label>
+        <div class="grid2">
+          <label>Bot token<input id="tg-token" type="password" autocomplete="off"></label>
+          <label>Morning digest time (empty = off)<input id="tg-digest" placeholder="08:30"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="tg-newjobs"> Message me when new Fit jobs are found</label>
+        <div id="tg-state" class="result hidden"></div>
+        <div class="row">
+          <button class="primary" id="tg-save">Save Telegram settings</button>
+          <button id="tg-test">Send test message</button>
+          <button class="danger" id="tg-unpair">Unpair phone</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Apply queue &amp; automatic work</h2>
+        <div class="grid2">
+          <label>Max queued applies per day<input id="au-max" type="number" min="1" max="100"></label>
+          <label>Minutes between applies<input id="au-gap" type="number" min="0" max="240"></label>
+          <label>Apply from (hour, 0-23)<input id="au-start" type="number" min="0" max="23"></label>
+          <label>Apply until (hour, 1-24)<input id="au-end" type="number" min="1" max="24"></label>
+          <label>Look for new jobs every N hours (0 = off)<input id="au-fetch" type="number" min="0" max="48"></label>
+          <label>Pre-build resumes for the best N new jobs<input id="au-prepare" type="number" min="0" max="20"></label>
+        </div>
+        <label class="check"><input type="radio" name="au-mode" value="confirm"> <span><b>Ask me before each queued submit</b> (one tap on Telegram). Recommended.</span></label>
+        <label class="check"><input type="radio" name="au-mode" value="direct"> <span><b>Submit queued jobs directly</b> when every question was answered. Queueing a job is your OK.</span></label>
+        <label class="check"><input type="checkbox" id="au-awake"> Keep the laptop awake while the queue has work</label>
+        <label>Warn me on Telegram when the battery is below (%)<input id="au-battery" type="number" min="5" max="90"></label>
+        <h2>Outbox: application emails</h2>
+        <p class="hint">Uses the email address + app password from the Email card above. Drafts only. You click Send for every email.</p>
+        <label class="check"><input type="checkbox" id="au-out-enabled"> Allow sending application emails from my address</label>
+        <label class="check"><input type="checkbox" id="au-out-replies"> Notice replies from recruiters (read-only)</label>
+        <div class="grid2">
+          <label>Max emails per day<input id="au-out-max" type="number" min="1" max="50"></label>
+          <label>Draft a follow-up after N days without reply (0 = never)<input id="au-out-follow" type="number" min="0" max="60"></label>
+          <label>Email server (SMTP)<input id="au-out-smtp" placeholder="smtp.gmail.com"></label>
+        </div>
+        <h2>Event feeds</h2>
+        <label>RSS / Atom feed links, one per line (hackathon sites, meetup groups…)<textarea id="au-feeds" rows="3"></textarea></label>
+        <div class="row"><button class="primary" id="au-save">Save</button></div>
+      </div>
+
+      <div class="card">
+        <h2>AI usage</h2>
+        <div id="usage-table"></div>
+      </div>
+
+      <div class="card">
+        <h2>Where your data lives</h2>
+        <p class="hint">Everything stays on this computer.</p>
+        <dl id="paths" class="paths"></dl>
+      </div>
+    </section>
+  </main>
+
+  <!-- Resume preview / editor -->
+  <div id="resume-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="rm-title">Resume</h2>
+        <button id="rm-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="rm-body"></div>
+    </div>
+  </div>
+
+  <script src="/static/features.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Personal data - never share these
+profile.yaml
+config.yaml
+data/
+output/
+
+# Python / tooling
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Backups of personal files
+profile.yaml.bak
+*.bak
+# Local tool settings
+.claude/

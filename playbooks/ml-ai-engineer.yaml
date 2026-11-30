@@ -1,0 +1,14 @@
+# Role playbook: how to tailor a resume for this kind of job.
+name: ml-ai-engineer
+title: ML / AI Engineer
+title_keywords: [machine learning, ml engineer, ai engineer, deep learning, nlp, computer vision, llm, generative ai, genai,
+                 applied scientist, research engineer, mlops, ai/ml, ai ml, prompt engineer]
+section_order: [summary, skills, experience, projects, education, certifications]
+keyword_bank: [python, pytorch, tensorflow, scikit-learn, machine learning, deep learning, nlp, computer vision, llm, rag,
+               langchain, hugging face, transformers, mlops, mlflow, docker, kubernetes, aws, sql, pandas, numpy, fine-tuning,
+               vector databases, prompt engineering, opencv, statistics]
+action_verbs: [Trained, Built, Deployed, Improved, Fine-tuned, Evaluated, Reduced, Shipped]
+bullet_patterns:
+  - "Action verb + model or system + metric improvement (accuracy, latency, cost) + framework + data size"
+summary_formula: "{role} with {years}+ years of experience in {top_skills}. {highlight}"
+one_page_until_years: 6

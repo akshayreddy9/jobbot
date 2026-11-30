@@ -1,0 +1,13 @@
+# Role playbook: how to tailor a resume for this kind of job.
+name: crm-platform-developer
+title: Salesforce / ServiceNow / CRM Developer
+title_keywords: [salesforce, servicenow, dynamics 365, crm developer, apex developer, sfdc, workday consultant, oracle apps,
+                 low-code, power platform]
+section_order: [summary, skills, certifications, experience, projects, education]
+keyword_bank: [salesforce, apex, lightning web components, soql, servicenow, javascript, dynamics 365, power apps,
+               power automate, crm, integration, rest apis, workflow automation, sql]
+action_verbs: [Configured, Built, Automated, Integrated, Migrated, Delivered]
+bullet_patterns:
+  - "Action verb + CRM feature or integration + users or process-time result + platform"
+summary_formula: "{role} with {years}+ years of experience in {top_skills}. {highlight}"
+one_page_until_years: 6

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "JobBot Helper",
+  "version": "1.0",
+  "description": "Fills job applications in your own browser from your JobBot profile. You check the form and click Submit.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "JobBot Helper" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://boards.greenhouse.io/*", "https://job-boards.greenhouse.io/*", "https://jobs.lever.co/*",
+        "https://jobs.ashbyhq.com/*", "https://apply.workable.com/*", "https://jobs.smartrecruiters.com/*",
+        "https://*.recruitee.com/*", "http://127.0.0.1/*", "http://localhost/*"
+      ],
+      "js": ["content.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}

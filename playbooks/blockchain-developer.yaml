@@ -1,0 +1,12 @@
+# Role playbook: how to tailor a resume for this kind of job.
+name: blockchain-developer
+title: Blockchain / Web3 Developer
+title_keywords: [blockchain, web3, solidity, smart contract, defi, crypto engineer, protocol engineer]
+section_order: [summary, skills, projects, experience, education, certifications]
+keyword_bank: [solidity, ethereum, smart contracts, web3, hardhat, rust, go (golang), typescript, node.js, defi, cryptography,
+               evm, solana, security audits]
+action_verbs: [Built, Deployed, Audited, Optimised, Launched, Designed]
+bullet_patterns:
+  - "Action verb + contract or protocol + TVL, gas or security result + chain and tools"
+summary_formula: "{role} with {years}+ years of experience in {top_skills}. {highlight}"
+one_page_until_years: 6

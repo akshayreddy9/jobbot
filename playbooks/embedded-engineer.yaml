@@ -1,0 +1,13 @@
+# Role playbook: how to tailor a resume for this kind of job.
+name: embedded-engineer
+title: Embedded / Firmware / IoT Engineer
+title_keywords: [embedded, firmware, iot, rtos, hardware engineer, fpga, vlsi, device driver, bsp, electronics engineer,
+                 automotive software, autosar]
+section_order: [summary, skills, experience, projects, education, certifications]
+keyword_bank: [embedded c, c++, rtos, freertos, microcontrollers, stm32, arduino, raspberry pi, linux kernel, device drivers,
+               yocto, can bus, i2c, spi, uart, verilog, vhdl, fpga, autosar, python, debugging, oscilloscope]
+action_verbs: [Developed, Designed, Optimised, Reduced, Debugged, Integrated, Ported]
+bullet_patterns:
+  - "Action verb + firmware, driver or board + memory, power or latency result + MCU or tools"
+summary_formula: "{role} with {years}+ years of experience in {top_skills}. {highlight}"
+one_page_until_years: 6

@@ -1,0 +1,12 @@
+# Role playbook: how to tailor a resume for this kind of job.
+name: data-engineer
+title: Data Engineer
+title_keywords: [data engineer, etl developer, big data, data platform, analytics engineer, data pipeline, databricks engineer]
+section_order: [summary, skills, experience, projects, education, certifications]
+keyword_bank: [python, sql, spark, pyspark, airflow, dbt, kafka, snowflake, bigquery, redshift, databricks, delta lake, etl,
+               data modeling, data warehousing, hadoop, hive, aws, azure data factory, aws glue, scala, postgresql]
+action_verbs: [Built, Designed, Automated, Optimised, Migrated, Reduced, Scaled]
+bullet_patterns:
+  - "Action verb + pipeline or warehouse + data volume + latency, cost or reliability result + tool"
+summary_formula: "{role} with {years}+ years of experience building data pipelines with {top_skills}. {highlight}"
+one_page_until_years: 6
